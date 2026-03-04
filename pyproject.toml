@@ -1,0 +1,31 @@
+[project]
+name = "page-audit"
+version = "0.1.0"
+description = "General-purpose single-URL website audit tool with PageSpeed Insights integration"
+requires-python = ">=3.11"
+dependencies = [
+    "playwright>=1.49",
+    "anthropic>=0.42",
+    "pydantic>=2.10",
+    "pydantic-settings>=2.7",
+    "click>=8.1",
+    "Pillow>=11.0",
+    "rich>=13.9",
+    "httpx>=0.28",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+]
+
+[project.scripts]
+page-audit = "src.cli:main"
+
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["src*", "config*"]
